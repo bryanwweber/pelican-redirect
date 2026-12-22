@@ -1,24 +1,21 @@
 version: 2
+multi-ecosystem-groups:
+  monthly-dependencies:
+    schedule:
+      interval: "monthly"
+
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      # Check for updates to GitHub Actions every month
-      interval: "monthly"
+    patterns:
+      - "*"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
-    groups:
-      github-actions:
-        patterns:
-          - "*"
   - package-ecosystem: "uv"
     directory: "/"
-    schedule:
-      # Check for updates to uv every month
-      interval: "monthly"
+    patterns:
+      - "*"
+    multi-ecosystem-group: "monthly-dependencies"
     cooldown:
       default-days: 7
-    groups:
-      python-packages:
-        patterns:
-          - "*"
